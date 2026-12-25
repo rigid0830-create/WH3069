@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   mac:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build universal VST3 + AU
@@ -17,5 +17,5 @@ jobs:
       - name: Publish release (Mac pkg)
         uses: softprops/action-gh-release@v2
         with:
-          files: WH3069-v1.1.pkg
+          files: WH3069-v1.3.pkg
           body_path: installer/RELEASE-NOTES.md
