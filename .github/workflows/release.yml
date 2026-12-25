@@ -1,0 +1,21 @@
+name: Release WH3069
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal VST3 + AU
+        run: bash mac/build-mac.sh
+      - name: Build installer pkg
+        run: bash mac/build-mac-pkg.sh
+      - name: Publish release (Mac pkg)
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WH3069-v1.1.pkg
+          body_path: installer/RELEASE-NOTES.md
