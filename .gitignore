@@ -1,0 +1,8 @@
+**/build/
+**/build-win/
+**/build-mac/
+WH3069-v1.1-mac/
+*.pkg
+*.exe
+*.vst3.zip
+.DS_Store
