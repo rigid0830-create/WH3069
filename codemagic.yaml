@@ -9,14 +9,21 @@ workflows:
       - name: Select Xcode
         script: |
           ls /Applications | grep -i xcode || true
-          XCODE_APP=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort | tail -1)
+          XCODE_APP=$(ls -d /Applications/Xcode-*.app 2>/dev/null | sort | tail -1)
           echo "Using $XCODE_APP"
           sudo xcode-select -s "$XCODE_APP/Contents/Developer"
           xcodebuild -version
           xcrun --find clang
           clang --version
+          cmake --version
+          env | grep -E '^(CC|CXX|DEVELOPER_DIR|XCODE|SDKROOT)=' || true
       - name: Build VST3/AU (universal)
-        script: bash mac/build-mac.sh
+        script: |
+          export DEVELOPER_DIR=$(xcode-select -p)
+          export CC=$(xcrun --find clang)
+          export CXX=$(xcrun --find clang++)
+          echo "CC=$CC CXX=$CXX DEVELOPER_DIR=$DEVELOPER_DIR"
+          bash mac/build-mac.sh
       - name: Build .pkg installer
         script: bash mac/build-mac-pkg.sh
     artifacts:
