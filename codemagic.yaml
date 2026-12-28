@@ -6,6 +6,15 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Select Xcode
+        script: |
+          ls /Applications | grep -i xcode || true
+          XCODE_APP=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort | tail -1)
+          echo "Using $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+          xcrun --find clang
+          clang --version
       - name: Build VST3/AU (universal)
         script: bash mac/build-mac.sh
       - name: Build .pkg installer
